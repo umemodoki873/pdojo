@@ -11,14 +11,13 @@
   </head>
   <body>
     <div class="container my-5">
-      <div class="container my-5">
-        {% with messages = get_flashed_messages() %} {% if messages %}
+      {% with messages = get_flashed_messages() %} {% if messages %}
         <div class="container mt-3">
           {% for message in messages %}
           <div class="alert alert-warning" role="alert">{{ message }}</div>
           {% endfor %}
         </div>
-        {% endif %} {% endwith %}
+      {% endif %} {% endwith %}
       <h2>新規問題追加</h2>
       <form action="{{ url_for('admin_add_problem') }}" method="post">
         <div class="mb-3">
