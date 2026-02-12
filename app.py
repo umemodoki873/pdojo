@@ -13,10 +13,11 @@ app = Flask(__name__)
 
 app.jinja_env.globals.update(enumerate=enumerate)
 
-app.secret_key = "your_secret_key"  # セッション用の秘密鍵。実際は安全な値にしてください。
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-only-secret-key")
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(basedir, '/data/pdojo.sqlite3')}"
+db_path = os.environ.get("PDOJO_DB_PATH", os.path.join(basedir, "data", "pdojo.sqlite3"))
+app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{db_path}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
