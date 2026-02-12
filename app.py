@@ -16,7 +16,7 @@ app.jinja_env.globals.update(enumerate=enumerate)
 app.secret_key = "your_secret_key"  # セッション用の秘密鍵。実際は安全な値にしてください。
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(basedir, '/data/pdojo.sqlite3')}"
+app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(basedir, 'data', 'pdojo.sqlite3')}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 
