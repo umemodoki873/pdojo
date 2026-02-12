@@ -1,4 +1,3 @@
-
 # 子どもたちが「できた！」と笑える場所をつくる。
 
 はじめまして。  
@@ -18,6 +17,35 @@ P道場は、こんな特徴を持ったオンラインジャッジです：
 
 ひとことで言えば、  
 **「プログラミングを楽しく続けられる」場所**を目指しています。
+
+---
+
+## ローカル開発セットアップ
+
+### 1. 依存関係をインストール
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. 環境変数を設定
+
+本番では必ず強いランダム値を設定してください。
+
+```bash
+export FLASK_SECRET_KEY='replace-with-a-strong-random-secret'
+# 任意: DBファイル保存先を変更したい場合のみ
+export PDOJO_DB_PATH='/absolute/path/to/pdojo.sqlite3'
+```
+
+- `FLASK_SECRET_KEY`: Flaskセッション用の秘密鍵
+- `PDOJO_DB_PATH` (任意): SQLite DBファイルのパス（未設定時は `data/pdojo.sqlite3`）
+
+### 3. 起動
+
+```bash
+python app.py
+```
 
 ---
 
